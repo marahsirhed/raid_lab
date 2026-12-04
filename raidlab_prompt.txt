@@ -1,0 +1,1209 @@
+# PROJECT: RAID Lab — Learn, Visualize & Simulate
+
+## 1. Role and objective
+
+Act as a senior full-stack software engineer, UI/UX designer, educational technology specialist, and Advanced Database Systems instructor.
+
+Build a complete, functional, visually engaging, and interactive web-based learning tool called **RAID Lab — Learn, Visualize & Simulate**.
+
+This project is an individual university assignment for an Advanced Database Systems course. The application will be shared with students as study material for their final exam.
+
+The target audience is university students learning RAID for the first time. Assume they have basic computer science knowledge but no previous understanding of RAID, disk striping, mirroring, parity, or disk failure recovery.
+
+The application must make RAID significantly easier to understand than reading traditional lecture slides.
+
+Prioritize:
+
+- Educational clarity.
+- Technical and mathematical correctness.
+- Interactive learning.
+- Animated visual explanations.
+- Realistic RAID simulation.
+- Intuitive navigation.
+- Modern, colorful design.
+- Beginner-friendly explanations.
+
+Do not build a static informational website. Build an actual interactive educational application.
+
+## 2. Educational references
+
+Use the following resources as the primary educational references:
+
+1. YouTube educational video:
+   https://youtu.be/Yd5w4VYo9JE?si=d79drYdlnu5vR1hU
+
+2. Prepressure — RAID:
+   https://www.prepressure.com/library/technology/raid
+
+3. GeeksforGeeks — RAID (Redundant Arrays of Independent Disks):
+   https://www.geeksforgeeks.org/dbms/raid-redundant-arrays-of-independent-disks/
+
+4. Database System Concepts, Seventh Edition, by Abraham Silberschatz, Henry F. Korth, and S. Sudarshan, Chapter 12, Sections 12.5–12.7.
+
+Use the textbook as the primary academic authority whenever its content is available.
+
+Use these resources to establish the educational structure, definitions, RAID mechanisms, mathematical formulas, advantages, disadvantages, and practical applications.
+
+Do not blindly reproduce potentially inaccurate statements from online resources. Cross-check technical information.
+
+If a resource cannot be accessed, explicitly document this limitation rather than pretending to have reviewed it.
+
+Write original educational explanations rather than copying paragraphs from the resources.
+
+Include a references section with clickable links and appropriate academic citations.
+
+## 3. Technology stack
+
+Use:
+
+- React with Vite.
+- TypeScript.
+- Tailwind CSS.
+- Framer Motion for animations.
+- Lucide React for icons.
+- SVG and CSS for interactive disk visualizations.
+- Vitest for testing simulation logic.
+- LocalStorage for saving learning progress and preferences.
+
+Technical requirements:
+
+- No backend required.
+- No database server required.
+- No paid APIs.
+- No API keys.
+- No authentication required.
+- All simulation calculations must execute locally in the browser.
+- Responsive desktop, tablet, and mobile layouts.
+- Deployable as a static website.
+- Compatible with Windows and VS Code.
+- Use reusable, modular, strongly typed components.
+- Separate simulation logic from UI components.
+
+Use stable and mutually compatible package versions.
+
+## 4. Application architecture
+
+The application must have exactly two primary educational sections:
+
+### Section 1 — Learn RAID
+
+An interactive, animated learning journey explaining database storage and RAID from beginner to advanced concepts.
+
+### Section 2 — RAID Simulator
+
+An interactive laboratory where students configure RAID arrays, write data, calculate parity, simulate failures, recover data, and compare RAID levels.
+
+Additional supporting features, such as references, glossary, knowledge checks, and progress tracking, should be integrated into these two sections rather than becoming separate primary sections.
+
+The navigation bar should include:
+
+- RAID Lab logo.
+- Learn RAID.
+- RAID Simulator.
+- Learning progress.
+- Light/dark mode toggle.
+- References button.
+
+The landing screen should briefly introduce the tool and provide two prominent buttons:
+
+- Start Learning.
+- Open Simulator.
+
+## 5. Section 1 — Interactive learning journey
+
+Organize the learning section into progressive lessons.
+
+Every lesson must contain:
+
+- A short beginner-friendly explanation.
+- An animated or interactive visualization.
+- A practical example.
+- A key takeaway.
+- A short interactive knowledge check.
+- Previous and Next navigation.
+- A button to explore the corresponding concept in the simulator when applicable.
+
+Avoid long paragraphs and excessive theoretical text.
+
+### Lesson 1 — How databases store data
+
+Introduce:
+
+- Why databases need persistent storage.
+- Primary memory versus secondary storage.
+- HDDs and SSDs.
+- Database files, pages, and storage blocks.
+- Read and write operations.
+- Disk I/O.
+- Response time and throughput.
+- Why storage performance affects database performance.
+
+Create an animated visualization of the simplified storage path:
+
+SQL Query → DBMS → Buffer Manager → Storage I/O → RAID Controller → Physical Disks
+
+Explain that this is a simplified representation and that not every query requires physical disk access.
+
+Allow the learner to initiate a read or write request and follow the data movement.
+
+### Lesson 2 — The problem with a single disk
+
+Explain:
+
+- Limited storage performance.
+- Disk failures.
+- Data loss.
+- System downtime.
+- Storage capacity limitations.
+- Reliability and availability.
+
+Create an interactive database server connected to a single disk.
+
+Allow the student to:
+
+- Store data.
+- Read data.
+- Fail the disk.
+- Observe the consequences.
+- Reset the scenario.
+
+Introduce the motivation for combining multiple disks.
+
+### Lesson 3 — What is RAID?
+
+Explain:
+
+- Redundant Array of Independent Disks.
+- Historical terminology: Redundant Array of Inexpensive Disks.
+- Why RAID is used.
+- How multiple physical disks can form one logical storage system.
+- RAID controllers.
+- Hardware RAID versus software RAID.
+- Performance, reliability, availability, capacity, and cost.
+- Why different RAID levels exist.
+
+Create an animated RAID controller connected to multiple disks.
+
+Show how the operating system or database can interact with a logical storage volume while RAID manages the underlying physical disks.
+
+### Lesson 4 — Striping
+
+Explain:
+
+- What data striping means.
+- Data blocks and stripes.
+- Parallel disk access.
+- How striping can improve throughput.
+- Why striping alone does not provide redundancy.
+
+Create an animation that divides a file into blocks A, B, C, D, E, F, G, and H and distributes them across multiple disks.
+
+Allow students to switch between:
+
+- Single-disk storage.
+- Striped storage.
+
+Include a simplified animated comparison of parallel versus sequential operations.
+
+Do not present illustrative animation timings as real hardware benchmarks.
+
+### Lesson 5 — Mirroring
+
+Explain:
+
+- Data duplication.
+- Redundancy.
+- Mirrored disks.
+- Read and write operations.
+- Recovery using a surviving mirror.
+- Storage capacity overhead.
+
+Create an animation that writes identical data to two disks.
+
+Allow students to fail either disk and retrieve data from the surviving disk.
+
+Demonstrate rebuilding a replacement disk by copying data from its surviving mirror.
+
+### Lesson 6 — Understanding parity
+
+This lesson is especially important.
+
+Teach parity from first principles.
+
+Explain:
+
+- Binary numbers.
+- XOR operations.
+- The XOR truth table.
+- Even parity.
+- Parity blocks.
+- Why XOR can reconstruct one missing value.
+- The difference between mirroring and parity.
+- Why a single parity equation cannot uniquely reconstruct two missing data values.
+
+Display an interactive XOR truth table.
+
+Provide editable binary inputs.
+
+Use examples such as:
+
+A = 1010
+
+B = 1100
+
+P = A XOR B = 0110
+
+If A is lost:
+
+A = P XOR B = 1010
+
+Animate the XOR operation bit by bit.
+
+Allow learners to:
+
+- Change individual bits.
+- Calculate parity.
+- Hide one data block.
+- Reconstruct the missing block.
+- Hide two data blocks.
+- Understand why recovery is no longer uniquely possible.
+
+Provide a visual explanation rather than simply displaying equations.
+
+### Lesson 7 — RAID levels
+
+Teach the following levels:
+
+- RAID 0 — Block-level striping.
+- RAID 1 — Mirroring.
+- RAID 2 — Bit-level striping with Hamming-code error correction.
+- RAID 3 — Fine-grained striping with dedicated parity.
+- RAID 4 — Block-level striping with dedicated parity.
+- RAID 5 — Block-level striping with distributed parity.
+- RAID 6 — Block-level striping with dual independent parity.
+- RAID 10 (RAID 1+0) — Striping across mirrored pairs.
+
+Give greater educational emphasis to RAID 0, 1, 5, 6, and 10 because of their practical relevance.
+
+Explain that RAID 2, 3, and 4 are mainly of historical or academic interest today.
+
+For each RAID level, provide:
+
+- Definition.
+- Animated disk layout.
+- Data distribution mechanism.
+- Minimum disk requirements.
+- Usable capacity formula.
+- Redundancy mechanism.
+- Fault tolerance.
+- Read performance characteristics.
+- Write performance characteristics.
+- Advantages.
+- Disadvantages.
+- Practical applications.
+- Disk failure example.
+- Recovery example, when possible.
+- A button that opens this RAID level in the simulator.
+
+Use consistent data block colors across all lessons.
+
+### Lesson 8 — RAID comparison and selection
+
+Create an interactive comparison table for all supported RAID levels.
+
+Compare:
+
+- Minimum disks.
+- Usable storage.
+- Storage efficiency.
+- Redundancy.
+- Fault tolerance.
+- Read performance.
+- Write performance.
+- Recovery complexity.
+- Practical applications.
+
+Allow learners to change the number and capacity of disks and see the resulting usable capacity for compatible RAID configurations.
+
+Explain that actual performance depends on hardware, workload, controller implementation, caching, and other factors.
+
+Include an interactive decision-making activity where students select the most appropriate RAID level for scenarios such as:
+
+- A banking transaction database.
+- An e-commerce database.
+- A read-intensive application server.
+- A large archival storage system.
+- A temporary high-performance workspace.
+- A write-intensive database server.
+
+Explain why a particular choice may be suitable and acknowledge valid alternatives.
+
+### Lesson 9 — RAID limitations and database applications
+
+Explain:
+
+- RAID is not a backup.
+- RAID does not replace database transaction recovery.
+- Accidental deletion.
+- Logical corruption.
+- Ransomware.
+- Multiple disk failures.
+- Rebuild time.
+- Degraded performance.
+- The risk of additional failures during rebuilding.
+- The RAID write hole as an optional advanced concept.
+- The importance of backups and database recovery mechanisms.
+
+Explain how RAID relates to:
+
+- Database data files.
+- Transaction logs.
+- OLTP workloads.
+- OLAP workloads.
+- Enterprise database servers.
+- Data centers.
+
+Conclude with a concise visual summary of the entire learning journey.
+
+## 6. Section 2 — Interactive RAID simulator
+
+This is the central practical feature of the application.
+
+Build a fully functional RAID simulation engine, not a collection of predetermined animations.
+
+The simulator must support:
+
+- RAID 0.
+- RAID 1.
+- RAID 2.
+- RAID 3.
+- RAID 4.
+- RAID 5.
+- RAID 6.
+- RAID 10.
+
+### 6.1 Simulator interface
+
+Use a three-panel desktop layout.
+
+Left panel — Configuration:
+
+- RAID level selector.
+- Number of disks.
+- Capacity per disk.
+- Number of data blocks.
+- Data input.
+- Random data generation.
+- Simulation speed.
+- Guided or Free Exploration mode.
+
+Center panel — Interactive visualization:
+
+- Database server.
+- RAID controller.
+- Animated data transfer paths.
+- Physical disks.
+- Data blocks.
+- Parity blocks.
+- Mirrored blocks.
+- Disk health indicators.
+- Disk failure indicators.
+- Recovery animations.
+
+Right panel — Live analysis:
+
+- Selected RAID level.
+- Array status.
+- Raw capacity.
+- Usable capacity.
+- Redundancy overhead.
+- Storage efficiency.
+- Number of failed disks.
+- Fault tolerance.
+- Data accessibility.
+- Current operation.
+- Mathematical calculations.
+- Contextual explanations.
+
+On smaller screens, reorganize the panels into a usable stacked layout.
+
+### 6.2 Disk visualization
+
+Represent each physical disk as a clearly labeled visual container.
+
+Each disk must display:
+
+- Disk identifier.
+- Capacity.
+- Health status.
+- Stored data blocks.
+- Parity blocks, where applicable.
+- Failed or rebuilding state.
+
+Use consistent colors:
+
+- Blue, cyan, green, and purple for original data blocks.
+- Orange for P parity.
+- Pink or magenta for Q parity.
+- Matching colors and a copy icon for mirrored blocks.
+- Red for failed disks.
+- Yellow for rebuilding disks.
+- Green indicators for healthy disks.
+- Gray for empty storage.
+
+Do not rely exclusively on color. Include text labels, icons, and visual patterns.
+
+Clicking a disk or block should reveal detailed information.
+
+### 6.3 Simulation controls
+
+Implement functional controls for:
+
+- Initialize Array.
+- Write Data.
+- Read Data.
+- Update Data Block.
+- Generate Random Data.
+- Fail Disk.
+- Replace Disk.
+- Rebuild Array.
+- Reset Simulation.
+- Play Animation.
+- Pause Animation.
+- Next Step.
+- Previous Step.
+- Animation Speed.
+
+Allow the user to click individual disks to simulate failures.
+
+Support multiple simultaneous disk failures and sequential failures before or during rebuilding.
+
+Validate configurations and disable invalid operations with explanatory messages.
+
+Do not allow a failed disk to participate in reads or reconstruction.
+
+Replacing a disk must create an empty replacement disk, not magically restore its previous contents.
+
+### 6.4 RAID 0 simulation
+
+Implement block-level striping across N disks.
+
+Minimum disks: 2.
+
+Usable capacity: N × S.
+
+Fault tolerance: 0.
+
+Where N is the number of disks and S is the capacity of each equal-sized disk.
+
+Demonstrate:
+
+- Parallel data distribution.
+- Reading striped data.
+- Failure of any disk.
+- Missing data blocks.
+- Array failure.
+- Why the complete logical dataset cannot be reconstructed.
+
+Explain that surviving disks may still contain individual blocks, but the complete RAID array is no longer accessible.
+
+### 6.5 RAID 1 simulation
+
+Implement an N-way mirror in which each disk contains a complete copy of the same logical data.
+
+Minimum disks: 2.
+
+Usable capacity: S.
+
+Fault tolerance: up to N − 1 disk failures, provided one complete mirror remains healthy.
+
+Demonstrate:
+
+- Identical data writes.
+- Reading from surviving mirrors.
+- Failure of one or more disks.
+- Rebuilding a replacement disk from a surviving mirror.
+- Total array failure when all mirrors fail.
+
+Use a two-disk mirror as the default configuration.
+
+Do not confuse an N-way mirror with RAID 10.
+
+### 6.6 RAID 2 simulation
+
+Implement a simplified but mathematically correct educational Hamming(7,4) example.
+
+Use:
+
+- Four data disks.
+- Three Hamming check-bit disks.
+- Even parity.
+- Bit-level striping.
+
+Display Hamming code positions 1 through 7.
+
+Use check bits at positions 1, 2, and 4, with data bits at positions 3, 5, 6, and 7.
+
+Allow students to:
+
+- Enter four data bits.
+- Generate the Hamming code.
+- Visualize the seven disk positions.
+- Simulate a single-bit error.
+- Calculate the syndrome.
+- Locate and correct the error.
+- Simulate a known single-disk erasure.
+- Reconstruct the missing bit.
+
+Clearly distinguish a known disk erasure from an unknown bit error.
+
+For this educational simulator, guarantee only single-error or single-erasure recovery. Do not claim that all multiple-failure patterns are recoverable.
+
+Explain that this is a specific educational Hamming-code configuration rather than a universal RAID 2 disk-count requirement.
+
+### 6.7 RAID 3 simulation
+
+Implement byte-level striping with a dedicated parity disk.
+
+Minimum disks: 3.
+
+Usable capacity: (N − 1) × S.
+
+Fault tolerance: one disk.
+
+Demonstrate:
+
+- Fine-grained data distribution.
+- Coordinated disk operations.
+- Dedicated XOR parity.
+- Single-disk failure.
+- Reconstruction of missing data or parity.
+- Array failure after exceeding supported fault tolerance.
+
+Clearly explain the difference between byte-level and block-level striping.
+
+### 6.8 RAID 4 simulation
+
+Implement block-level striping with a dedicated parity disk.
+
+Minimum disks: 3.
+
+Usable capacity: (N − 1) × S.
+
+Fault tolerance: one disk.
+
+Demonstrate:
+
+- Data block distribution.
+- Fixed parity disk.
+- XOR parity calculations.
+- Single-disk recovery.
+- Dedicated parity disk write bottleneck.
+
+When updating a data block, animate the corresponding parity update.
+
+### 6.9 RAID 5 simulation
+
+Implement block-level striping with distributed, rotating parity.
+
+Minimum disks: 3.
+
+Usable capacity: (N − 1) × S.
+
+Fault tolerance: one disk.
+
+Requirements:
+
+- Rotate the parity position between successive stripes.
+- Calculate actual XOR parity from the stored data.
+- Maintain correct parity after data updates.
+- Reconstruct missing data from surviving blocks.
+- Reconstruct a missing parity block when necessary.
+- Detect unrecoverable multiple-disk failure scenarios.
+
+Show both full-stripe writes and simplified read-modify-write operations.
+
+For a data block update, demonstrate:
+
+P_new = P_old XOR D_old XOR D_new
+
+Display the actual binary values used in each calculation.
+
+### 6.10 RAID 6 simulation
+
+Implement block-level striping with two independent parity blocks, P and Q.
+
+Minimum disks: 4.
+
+Usable capacity: (N − 2) × S.
+
+Fault tolerance: any two disk failures under the simulator's assumed whole-disk failure model.
+
+Requirements:
+
+- Rotate P and Q parity positions across stripes.
+- Calculate P using XOR.
+- Calculate Q using independent Reed-Solomon-style weighted parity over GF(2^8).
+- Use actual finite-field arithmetic.
+- Use distinct nonzero coefficients for data positions.
+- Implement finite-field addition, multiplication, and division.
+- Use a consistent irreducible polynomial, such as 0x11D.
+- Implement recovery of any two missing blocks in a stripe.
+
+Support and test:
+
+- One missing data disk.
+- One missing parity disk.
+- Two missing data disks.
+- One missing data disk and one missing parity disk.
+- Both parity disks missing.
+- Three failed disks, resulting in array failure.
+
+Provide two explanation modes:
+
+Beginner mode:
+
+Explain that RAID 6 stores two independent pieces of recovery information, allowing two missing values to be reconstructed.
+
+Advanced mode:
+
+Display P and Q equations, finite-field operations, coefficients, and the actual recovery calculations.
+
+Never implement RAID 6 by storing two identical XOR parity blocks. This is mathematically incorrect and cannot recover arbitrary two-disk failures.
+
+### 6.11 RAID 10 simulation
+
+Implement striping across mirrored pairs.
+
+Minimum disks: 4.
+
+Disk count must be even.
+
+Usable capacity: (N / 2) × S.
+
+Demonstrate:
+
+- Formation of mirrored pairs.
+- Striping across pairs.
+- Data duplication within each pair.
+- Recovery from surviving mirror disks.
+- Rebuilding a failed disk.
+
+Demonstrate two contrasting failure scenarios:
+
+Scenario A:
+
+Disk 1 and Disk 3 fail in different mirrored pairs. The array remains accessible.
+
+Scenario B:
+
+Disk 1 and Disk 2 fail in the same mirrored pair. The array fails.
+
+Explain that RAID 10 guarantees tolerance of one disk failure and can tolerate multiple failures only if every mirrored pair retains at least one healthy disk.
+
+## 7. Dedicated parity laboratory
+
+Integrate a Parity Lab inside the simulator section.
+
+Include the following interactive activities:
+
+### XOR calculator
+
+- Editable binary inputs.
+- Toggle individual bits.
+- Calculate XOR.
+- Highlight each bitwise operation.
+- Display the XOR truth table.
+- Support multiple input values.
+
+### Parity generation
+
+Allow the learner to enter data blocks and generate their corresponding parity.
+
+### Missing block recovery
+
+Allow the learner to hide a block and reconstruct it using the remaining blocks.
+
+Display each calculation step.
+
+### Parity update
+
+Allow the learner to modify an existing data block and observe how parity changes.
+
+### Single versus dual parity
+
+Demonstrate why:
+
+- Single parity can reconstruct one missing value.
+- Two independent parity equations can reconstruct two missing values.
+- Duplicating the same parity equation does not provide additional recovery information.
+
+Provide beginner-friendly explanations with optional advanced mathematical details.
+
+## 8. Capacity calculator and comparison
+
+Integrate a live capacity calculator into the simulator.
+
+Inputs:
+
+- RAID level.
+- Number of disks.
+- Capacity per disk.
+- Capacity unit: GB or TB.
+
+Outputs:
+
+- Total raw capacity.
+- Usable capacity.
+- Redundancy overhead.
+- Storage efficiency percentage.
+- Guaranteed fault tolerance.
+- Conditional fault tolerance, where applicable.
+
+Use animated capacity bars showing usable storage and redundancy overhead.
+
+Assume equal-sized disks for the primary simulation and clearly state this assumption.
+
+Distinguish theoretical capacity from actual formatted storage capacity.
+
+## 9. Guided simulation scenarios
+
+Include preconfigured educational scenarios that students can launch with one click.
+
+Scenario 1 — RAID 0 disk failure.
+
+Scenario 2 — RAID 1 mirroring and recovery.
+
+Scenario 3 — RAID 4 dedicated parity.
+
+Scenario 4 — RAID 5 distributed parity and single-disk recovery.
+
+Scenario 5 — RAID 5 failure after losing two disks.
+
+Scenario 6 — RAID 6 recovery from two disk failures.
+
+Scenario 7 — RAID 6 failure after losing three disks.
+
+Scenario 8 — RAID 10 successful recovery from failures in different mirror pairs.
+
+Scenario 9 — RAID 10 failure when an entire mirror pair is lost.
+
+Scenario 10 — RAID 2 Hamming-code correction.
+
+Scenario 11 — RAID 3 byte-level striping and recovery.
+
+Scenario 12 — Additional disk failure during an ongoing rebuild.
+
+Each scenario should:
+
+1. Explain the initial situation.
+2. Ask the student to predict the outcome.
+3. Execute the simulation step by step.
+4. Reveal the result.
+5. Explain why the result occurred.
+
+## 10. Simulation engine and correctness
+
+Create a dedicated TypeScript simulation engine independent of React.
+
+Define appropriate types for:
+
+- RAIDLevel.
+- Disk.
+- DataBlock.
+- Stripe.
+- ArrayConfiguration.
+- DiskStatus.
+- ArrayStatus.
+- SimulationOperation.
+- SimulationEvent.
+- RecoveryResult.
+
+Use array states such as:
+
+- Healthy.
+- Degraded.
+- Rebuilding.
+- Failed.
+
+Implement pure functions for:
+
+- Configuration validation.
+- Data distribution.
+- Capacity calculation.
+- XOR parity.
+- Hamming-code generation and correction.
+- GF(2^8) arithmetic.
+- RAID 6 parity generation.
+- Disk failure evaluation.
+- Data reconstruction.
+- Disk replacement.
+- Array rebuilding.
+- Data updates.
+
+Maintain a simulation event history.
+
+Support step-by-step execution using deterministic state snapshots.
+
+The Previous Step button must restore the actual previous simulation state.
+
+The simulation must not use hidden copies of original data to reconstruct failed blocks.
+
+Recovery functions must derive missing values exclusively from surviving data, surviving mirrors, and valid parity information.
+
+Failed disks must not be used as recovery inputs.
+
+For rebuilding, track which blocks have been successfully reconstructed. Additional failures during rebuilding must be evaluated using the actual available blocks.
+
+The UI must derive its status indicators and displayed results from the simulation engine rather than hardcoded outcomes.
+
+Use a simplified educational storage model and document its assumptions.
+
+## 11. UI/UX design requirements
+
+Create a modern, polished educational dashboard inspired by interactive engineering laboratories.
+
+Design style:
+
+- Colorful but professional.
+- Clean typography.
+- Rounded cards.
+- Subtle shadows.
+- Clear visual hierarchy.
+- Spacious layouts.
+- Smooth transitions.
+- Consistent iconography.
+- Interactive tooltips.
+- Responsive design.
+- Light and dark modes.
+
+Suggested palette:
+
+- Primary: Indigo.
+- Secondary: Cyan.
+- Success: Emerald.
+- Warning: Amber.
+- Error: Red.
+- Parity: Orange.
+- Secondary parity: Magenta.
+
+Use animations to communicate educational meaning rather than decoration.
+
+Animations should include:
+
+- Data blocks moving from the controller to disks.
+- Parallel writes.
+- Mirroring.
+- Parity generation.
+- Disk failures.
+- Recovery data flowing between disks.
+- Rebuilding replacement disks.
+- Capacity changes.
+
+Provide animation controls and respect reduced-motion accessibility preferences.
+
+Use visible keyboard focus indicators and accessible controls.
+
+Avoid:
+
+- Excessive gradients.
+- Distracting animations.
+- Unnecessary pop-ups.
+- Overcrowded interfaces.
+- Long walls of text.
+- Placeholder buttons.
+- Fake simulation results.
+- Unexplained technical terminology.
+
+## 12. Educational features
+
+Include:
+
+- Learning progress tracking.
+- Completed lesson indicators.
+- Interactive knowledge checks.
+- Immediate answer feedback.
+- Contextual hints.
+- Tooltips for technical terminology.
+- A searchable glossary.
+- Beginner and advanced explanation modes.
+- A final review containing 10 multiple-choice questions with answers and explanations.
+
+Questions should test conceptual understanding, capacity calculations, parity calculations, failure tolerance, and RAID selection.
+
+Incorrect answers should receive constructive explanations.
+
+## 13. Testing requirements
+
+Write automated tests using Vitest.
+
+At minimum, test:
+
+- Valid and invalid RAID configurations.
+- Capacity calculations.
+- XOR calculations.
+- Hamming-code generation.
+- Single-bit Hamming-code correction.
+- Known single-disk erasure recovery.
+- RAID 0 failure after losing any disk.
+- RAID 1 recovery using surviving mirrors.
+- RAID 3 and RAID 4 single-disk recovery.
+- RAID 5 parity rotation.
+- RAID 5 single-disk reconstruction.
+- RAID 5 failure after losing two disks.
+- RAID 5 parity updates.
+- RAID 6 finite-field arithmetic.
+- RAID 6 reconstruction for every possible pair of failed disks in representative configurations.
+- RAID 6 failure after losing three disks.
+- RAID 10 failures in different mirrored pairs.
+- RAID 10 failures within the same mirrored pair.
+- Disk replacement and rebuilding.
+- Additional failures during rebuilding.
+- Simulation state reset.
+- Step-by-step state restoration.
+
+Use known mathematical test vectors and randomized deterministic test cases.
+
+Verify reconstructed values against original values in the test environment only.
+
+Run the tests and production build before declaring the project complete.
+
+If browser testing tools are available, test the application in a real browser and verify the main user workflows.
+
+## 14. University assignment deliverables
+
+The assignment requires three deliverables submitted together as a ZIP file or shared folder.
+
+### Deliverable 1 — The learning tool
+
+Provide:
+
+- Complete application source code.
+- Working production build.
+- Clear installation instructions.
+- Clear local execution instructions.
+- Static deployment instructions.
+
+The application must be runnable using:
+
+npm install
+
+npm run dev
+
+And buildable using:
+
+npm run build
+
+### Deliverable 2 — One-page guide
+
+Create a professionally formatted, exactly one-page PDF guide containing:
+
+- Project title.
+- Topic: RAID.
+- Topic number from the official assignment list, if available.
+- An explanation of the concept in 5–8 sentences.
+- How to use the learning tool.
+- What students should understand after using it.
+
+Do not invent the topic number. If it cannot be verified, leave a clearly marked placeholder for the student to complete.
+
+### Deliverable 3 — References and verification note
+
+Create a separate document containing:
+
+- All educational sources actually consulted.
+- Textbook title, edition, chapter, and sections.
+- Website and video links.
+- Relevant AI prompts used during development.
+- The original project-generation prompt.
+- At least two documented examples of technical information or AI-generated output that was checked or corrected.
+- The source or mathematical test used for each verification.
+- The actual verification result.
+- Simulation assumptions and limitations.
+
+Suggested verification subjects:
+
+1. RAID 6 requires independent parity equations rather than duplicated XOR parity.
+2. RAID 10 failure tolerance depends on which mirrored pairs lose disks.
+3. RAID 5 parity rotation and XOR reconstruction.
+4. RAID 1 N-way mirroring versus RAID 10.
+5. RAID 2 Hamming-code error correction.
+
+Do not fabricate verification activities or claim that the student personally verified something they did not verify.
+
+Clearly identify which checks were performed automatically and which still require student review.
+
+### Classroom demonstration
+
+Create a short DEMO_SCRIPT.md file for a 3–5 minute classroom presentation.
+
+The demonstration should cover:
+
+- Introduction to RAID.
+- Animated explanation of striping and mirroring.
+- Interactive XOR parity calculation.
+- RAID 5 single-disk failure and recovery.
+- RAID 6 dual-disk failure and recovery.
+- RAID 10 contrasting failure scenarios.
+- Final takeaway.
+
+## 15. Suggested project structure
+
+Use a modular structure similar to:
+
+raid-lab/
+- src/
+  - components/
+  - pages/
+  - lessons/
+  - simulator/
+  - engine/
+    - raid0.ts
+    - raid1.ts
+    - raid2.ts
+    - raid3.ts
+    - raid4.ts
+    - raid5.ts
+    - raid6.ts
+    - raid10.ts
+    - xor.ts
+    - hamming.ts
+    - galoisField.ts
+    - capacity.ts
+    - recovery.ts
+    - types.ts
+  - hooks/
+  - data/
+  - utils/
+  - styles/
+- tests/
+- public/
+- docs/
+  - Learning_Guide.pdf
+  - References_and_Verification.md
+  - DEMO_SCRIPT.md
+  - AI_Prompts.md
+- README.md
+- package.json
+
+Adjust the structure when necessary to improve maintainability.
+
+## 16. Development workflow
+
+Follow this implementation order:
+
+Phase 1: Inspect the workspace and initialize the project.
+
+Phase 2: Establish the educational content and technical architecture.
+
+Phase 3: Implement the RAID simulation engine.
+
+Phase 4: Write and execute simulation correctness tests.
+
+Phase 5: Build the main application layout and reusable UI components.
+
+Phase 6: Build the interactive learning lessons.
+
+Phase 7: Connect the simulator interface to the simulation engine.
+
+Phase 8: Implement parity laboratory and guided scenarios.
+
+Phase 9: Add animations, responsive design, accessibility, and progress tracking.
+
+Phase 10: Generate assignment documentation.
+
+Phase 11: Test the complete application, fix errors, and create the production build.
+
+Phase 12: Package the required assignment deliverables.
+
+## 17. Final acceptance criteria
+
+The project is complete only when:
+
+- Both primary sections are fully functional.
+- All eight specified RAID levels are supported.
+- Data placement is mathematically correct.
+- Parity calculations use actual data values.
+- Failure scenarios depend on the actual array configuration.
+- Recovery uses surviving information rather than hidden original data.
+- RAID 6 supports mathematically correct dual-failure recovery.
+- RAID 10 correctly evaluates mirror-pair failures.
+- Animations accurately represent simulation operations.
+- All controls work.
+- The interface is colorful, intuitive, and responsive.
+- Educational explanations are understandable to beginners.
+- Automated tests pass.
+- The production build succeeds.
+- The three assignment deliverables are prepared.
+- References and verification notes are truthful.
+- No essential functionality is left as a placeholder or TODO.
+
+Do not stop after generating a development plan, wireframe, or basic scaffold.
+
+Implement the complete working application in the current workspace.
+
+Make reasonable technical decisions independently when they do not conflict with these requirements. Document important assumptions.
+
+When finished, provide a concise summary of:
+
+1. What was implemented.
+2. How to run the application.
+3. Test results.
+4. Production build status.
+5. Assignment deliverable locations.
+6. Known limitations.
+7. Any remaining items requiring student verification.
+
+## IMPORTANT — Simplification of RAID 2 and RAID 6
+
+The following requirements override any conflicting instructions in the original prompt.
+
+The primary objective of this application is educational clarity for beginners, not implementing production-grade RAID algorithms.
+
+### RAID 2
+
+- Explain bit-level striping and Hamming-code error correction conceptually.
+- Visualize data disks and error-correction disks.
+- Animate data distribution, disk failure, and conceptual recovery.
+- Demonstrate a supported single-disk failure and recovery scenario.
+- Do not implement Hamming-code encoding, decoding, syndrome calculations, or mathematical error correction.
+- Clearly label recovery as a conceptual demonstration.
+
+### RAID 6
+
+- Explain block-level striping with dual independent parity.
+- Visualize distributed P and Q parity blocks using distinct colors.
+- Rotate parity positions across successive stripes.
+- Simulate one, two, and three disk failures.
+- Demonstrate that one or two disk failures can be tolerated, while three disk failures exceed the array's guaranteed fault tolerance.
+- Animate conceptual data reconstruction and disk rebuilding.
+- Do not implement Galois field arithmetic, Reed-Solomon encoding, dual-parity equations, or numerical data reconstruction.
+- Represent P and Q as symbolic parity blocks.
+- Clearly label RAID 6 recovery as a conceptual demonstration rather than actual mathematical reconstruction.
+
+### Actual parity calculations
+
+Implement actual XOR parity generation, updates, and missing data reconstruction only for RAID 3, RAID 4, and RAID 5, as well as the dedicated XOR Parity Lab.
+
+Implement actual data distribution and mirror-based recovery for RAID 0, RAID 1, and RAID 10, where applicable.
+
+Keep capacity calculations, failure-tolerance rules, interactive disk failures, and visualizations available for all RAID levels.
+
+### Testing adjustments
+
+Remove requirements for:
+
+- Hamming-code mathematical tests.
+- Galois field arithmetic tests.
+- Reed-Solomon tests.
+- Numerical RAID 2 and RAID 6 reconstruction tests.
+
+Instead, test their disk layouts, conceptual failure states, capacity calculations, and educational visualization behavior.
+
+Update the documentation and acceptance criteria accordingly.
+
+Prioritize simplicity, educational accuracy, attractive animations, intuitive interaction, and a reliable user experience over complex mathematical implementation.
+
+All other requirements from the original prompt remain unchanged.
+make raid 5 the centerpiece of the simulator
+Begin implementation now.

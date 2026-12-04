@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>RAID Lab learning guide</title>
+<style>
+@page {size:A4;margin:18mm}
+*{box-sizing:border-box}
+body{font:13.5px/1.55 "Segoe UI",Arial,sans-serif;color:#232746;margin:0}
+header{padding:24px 25px;background:#eeecff;border-top:5px solid #5143db;border-radius:10px}
+header p{margin:0;color:#4335ac;letter-spacing:.08em;font-size:11px;font-weight:750}
+h1{font-size:30px;line-height:1.14;margin:8px 0 10px}
+header b{font-weight:650;font-size:12px}
+h2{font-size:17px;color:#4438b0;margin:22px 0 5px}
+p{margin:0}
+ol,ul{margin:5px 0;padding-left:20px}
+li{margin:5px 0}
+footer{margin-top:22px;border-top:1px solid #dcdcf0;padding-top:9px;color:#515878}
+</style>
+<header><p>ADVANCED DATABASE SYSTEMS · LEARNING GUIDE</p><h1>RAID Lab<br>Learn, Visualize &amp; Simulate</h1><b>Topic: RAID &nbsp; · &nbsp; Official topic number: [student to complete]</b></header>
+<main>
+<h2>What is RAID?</h2>
+<p>RAID combines physical drives into a logical storage volume. Striping distributes data across drives so they can transfer blocks in parallel. Mirroring duplicates data so another disk can provide a surviving copy. Parity encodes recovery information that can reconstruct missing data under specific failure limits. RAID 5 distributes one XOR parity block per stripe and tolerates a single drive failure. RAID 6 adds independent recovery information, while RAID 10 stripes across mirrored pairs and depends on which drives fail. Backups and database logs address risks such as accidental deletion and transaction loss.</p>
+<h2>How to use the lab</h2>
+<ol><li>Open <strong>Learn RAID</strong> and answer each lesson’s knowledge check. Run a read with and without a buffer hit, or compare the transfer rounds for one disk and four disks.</li><li>Open <strong>RAID Simulator</strong> on RAID 5. Inspect the rotating parity blocks, select Disk 1, click <strong>Fail Disk</strong>, and try <strong>Read Data</strong>.</li><li>Replace the disk and click <strong>Next Step</strong> to observe one stripe’s recovery. Check Live analysis for the actual XOR calculation.</li><li>Use the <strong>Parity Lab</strong> to hide and recover a value, then predict outcomes in the guided RAID 5 and RAID 10 scenarios.</li></ol>
+<h2>What you should be able to explain</h2>
+<ul><li>Distinguish striping, mirroring, and parity and calculate usable capacity.</li><li>Trace a RAID 5 update and recover a missing block using XOR.</li><li>Predict failure outcomes for RAID 5, RAID 6, and RAID 10.</li><li>Describe why a database still needs its own recovery mechanisms and backups.</li></ul>
+</main>
+<footer>The simulator supports RAID 0, 1, 5, and 10. Each disk has a fixed capacity of 2 TB.</footer></html>
