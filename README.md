@@ -27,11 +27,7 @@ npm run preview
 
 Upload the contents of `dist/` to a static HTTP host such as GitHub Pages or a university web server. The application uses relative asset paths and hash navigation, so it can run at a subpath without server rewrite rules. It runs entirely in the browser. Lesson progress is stored on the current browser.
 
-## Assignment files
-
-- [One-page guide](docs/Learning_Guide.pdf)
-- [References and verification](docs/References_and_Verification.md)
-- [Classroom demo script](docs/DEMO_SCRIPT.md)
+## Generation Prompt
 - [Original project-generation prompt](raidlab_prompt.txt)
 
 The engine lives in `src/engine.ts`, with React activities and simulator controls in `src/` and model tests in `tests/`. The learning section includes historical and dual-parity layouts for comparison, with symbolic recovery in the RAID 2 and RAID 6 activities. See the verification note for model assumptions.
